@@ -19,7 +19,7 @@
 // which runs after Move has built the matrix, and when the screen filter in effect is the normal one, it rewrites what
 // is about to be drawn: no grading at all, or only the tint removed (gray stays gray; contrast and saturation kept).
 // With a screen filter selected nothing is touched, so those look as in the game. Settings in
-// Extras > Special Settings > MODS.
+// Play Game > Special Settings > Mods.
 
 #include <RE/RE5.h>
 #include <MTFE/MTFE.h>

@@ -10,7 +10,7 @@ Every stage grades the picture with its own color correction, which gives the ga
 * **No grading** (default): the stage's color correction is off, colors as rendered.
 * **No tint**: only the color cast goes; contrast and saturation stay as the game sets them.
 * **Screen filters untouched**: the Bonus Features filters look as in the game.
-* **Settings in the game's menu**: Special Settings > MODS > No Color Filter.
+* **Settings in the game's menu**: Play Game > Special Settings > Mods > No Color Filter.
 
 ## How It Works
 
@@ -25,7 +25,7 @@ Each viewport draws the stage's grading through a `uColorCorrectFilter`: a color
 
 1. Install MTFE.
 2. Copy `NoColorFilter.dll` into `<game>\MTFE\Plugins\`.
-3. Settings: Special Settings > MODS > No Color Filter, saved in `<game>\MTFE\Config\NoColorFilter.ini`. Log: `<game>\MTFE\Logs\NoColorFilter.log`.
+3. Settings: Play Game > Special Settings > Mods > No Color Filter, saved in `<game>\MTFE\Config\NoColorFilter.ini`. Log: `<game>\MTFE\Logs\NoColorFilter.log`.
 
 | Setting | Default | |
 | --- | --- | --- |

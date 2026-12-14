@@ -13,6 +13,8 @@ target("NoColorFilter")
     add_rules("commonlibre5.plugin", {
         name = "NoColorFilter",
         author = "LuBuCake",
+        title = "No Color Filter",
+        description = "Removes the green color filter from the stages",
     })
     set_symbols("debug")
     add_files("src/**.cpp")
