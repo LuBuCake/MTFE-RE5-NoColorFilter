@@ -38,13 +38,15 @@ Each viewport draws the stage's grading through a `uColorCorrectFilter`: a color
 
 * [Visual Studio](https://visualstudio.microsoft.com/) with the *Desktop development with C++* workload (MSVC x86) and the Windows SDK 10.0.26100.
 * [XMake](https://xmake.io) 3.0 or newer.
-* [CommonLibRE5](https://github.com/LuBuCake/CommonLibRE5) cloned **next to** this repository:
+* [CommonLibRE5](https://github.com/LuBuCake/CommonLibRE5), included as a submodule in `lib\commonlibre5`. Clone with
+  submodules:
 
 ```
-GitHub\
-  MTFE-RE5-NoColorFilter\
-  CommonLibRE5\
+git clone --recursive https://github.com/LuBuCake/MTFE-RE5-NoColorFilter
 ```
+
+  (or `git submodule update --init` in a clone made without them). To build against another copy of the library,
+  add `--commonlibre5=<path>` to the `xmake f` line.
 
 ### Building
 

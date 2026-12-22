@@ -1,6 +1,14 @@
 set_xmakever("3.0.0")
 
-includes("../CommonLibRE5")
+-- CommonLibRE5: the lib/commonlibre5 submodule (git clone --recursive), or another copy with
+-- xmake f --commonlibre5=<path> (to build against a CommonLibRE5 that is being changed at the same time).
+option("commonlibre5")
+    set_default("lib/commonlibre5")
+    set_showmenu(true)
+    set_description("Path to CommonLibRE5")
+option_end()
+
+includes(get_config("commonlibre5") or "lib/commonlibre5")
 
 set_project("NoColorFilter")
 set_version("1.0.0")

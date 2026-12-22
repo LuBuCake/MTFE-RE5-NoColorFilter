@@ -1,0 +1,3 @@
+[submodule "lib/commonlibre5"]
+	path = lib/commonlibre5
+	url = https://github.com/LuBuCake/CommonLibRE5
