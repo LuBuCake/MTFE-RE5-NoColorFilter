@@ -18,6 +18,7 @@
 // stage's correctors, three tone curves and a gamma (RE/Game/ColorFilter.h). This plugin hooks its Draw (vfunc 9),
 // which runs after Move has built the matrix, and when the screen filter in effect is the normal one, it rewrites what
 // is about to be drawn: no grading at all, or only the tint removed (gray stays gray; contrast and saturation kept).
+// Cutscenes turn the stage's grading off and bring a filter of their own, which gets the same treatment.
 // With a screen filter selected nothing is touched, so those look as in the game. Settings in
 // Play Game > Special Settings > Mods.
 
@@ -92,7 +93,7 @@ namespace
 
     void __fastcall Draw(void* Filter, void*, void* Context)
     {
-        if (EnabledToggle.GetBool() && RE::ColorFilter::IsStageColorCorrect(Filter) &&
+        if (EnabledToggle.GetBool() && (RE::ColorFilter::IsStageColorCorrect(Filter) || RE::ColorFilter::IsCutsceneColorCorrect(Filter)) &&
             RE::ColorFilter::GetScreenFilter() == RE::ColorFilter::ScreenFilter::kNone)
         {
             if (static_cast<Mode>(ModeList.Get()) == Mode::kNoTint)
@@ -124,7 +125,7 @@ MTFE_PLUGIN_LOAD(const MTFE::LoadInterface* Interface)
     EnabledToggle = MTFE::Menu::AddToggle("bEnabled", "Enabled",
                                           "Removes the green color filter. The screen filters of Bonus Features still work.", true);
     ModeList = MTFE::Menu::AddList("iMode", "Mode",
-                                   "No grading: the stage's color correction is off. No tint: only the color cast goes, contrast stays.",
+                                   "No grading: the color correction is off. No tint: only the color cast goes, contrast stays.",
                                    { "No grading", "No tint" }, 0);
     MTFE::Log::Info("No Color Filter loaded");
     return MTFE::RegisterListener(OnMessage);

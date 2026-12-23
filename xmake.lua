@@ -22,7 +22,7 @@ target("NoColorFilter")
         name = "NoColorFilter",
         author = "LuBuCake",
         title = "No Color Filter",
-        description = "Removes the green color filter from the stages",
+        description = "Removes the green color filter from the stages and cutscenes",
     })
     set_symbols("debug")
     add_files("src/**.cpp")

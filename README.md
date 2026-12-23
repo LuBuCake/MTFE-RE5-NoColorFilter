@@ -3,23 +3,23 @@ No Color Filter
 
 A **Resident Evil 5** plugin for [MTFE](https://github.com/LuBuCake/MTFE) that removes the game's **green color filter**.
 
-Every stage grades the picture with its own color correction, which gives the game its green/teal look. This plugin turns that grading off. The screen filters of Bonus Features still work: with one of them selected, the plugin does nothing and they look as in the game.
+Every stage grades the picture with its own color correction, which gives the game its green/teal look. This plugin turns that grading off, in gameplay and in cutscenes. The screen filters of Bonus Features still work: with one of them selected, the plugin does nothing and they look as in the game.
 
 ## Features
 
-* **No grading** (default): the stage's color correction is off, colors as rendered.
+* **No grading** (default): the color correction is off, colors as rendered.
 * **No tint**: only the color cast goes; contrast and saturation stay as the game sets them.
 * **Screen filters untouched**: the Bonus Features filters look as in the game.
 * **Settings in the game's menu**: Play Game > Special Settings > Mods > No Color Filter.
 
 ## How It Works
 
-Each viewport draws the stage's grading through a `uColorCorrectFilter`: a color matrix built every frame from the stage's correctors, three tone curves and a gamma. The plugin hooks its draw function (vtable slot 9, keeping any other hook in the chain) and, when the screen filter in effect is the normal one, rewrites the matrix, the curves and the gamma right before the game draws them. The engine details are in [CommonLibRE5](https://github.com/LuBuCake/CommonLibRE5) (`include/RE/Game/ColorFilter.h`).
+Each viewport draws the stage's grading through a `uColorCorrectFilter`: a color matrix built every frame from the stage's correctors, three tone curves and a gamma. The plugin hooks its draw function (vtable slot 9, keeping any other hook in the chain) and, when the screen filter in effect is the normal one, rewrites the matrix, the curves and the gamma right before the game draws them. Cutscenes turn the stage's grading off and create a `uColorCorrectFilter` of their own; the plugin handles that one the same way. The engine details are in [CommonLibRE5](https://github.com/LuBuCake/CommonLibRE5) (`include/RE/Game/ColorFilter.h`).
 
 ## Requirements
 
 * Resident Evil 5 (Steam, Gold Edition, version 1.2.0).
-* [MTFE](https://github.com/LuBuCake/MTFE) 1.0 or newer.
+* [MTFE](https://github.com/LuBuCake/MTFE) 1.1 or newer.
 
 ## Installing
 
